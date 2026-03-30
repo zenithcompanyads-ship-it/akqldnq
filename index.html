@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relatório · Acqua Termale · Zenith</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #111110;
+  --bg2:      #181817;
+  --bg3:      #1f1f1d;
+  --paper:    #f5f3ef;
+  --paper2:   #ede9e2;
+  --gold:     #c9a75c;
+  --gold2:    #e8cc8e;
+  --white:    #f0ede8;
+  --muted:    rgba(240,237,232,0.38);
+  --muted2:   rgba(240,237,232,0.18);
+  --rule:     rgba(240,237,232,0.08);
+  --rule-lt:  rgba(30,30,28,0.12);
+  --ink:      #1a1916;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Syne', sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ════════════════════════════════
+   TOPBAR
+════════════════════════════════ */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 56px;
+  height: 60px;
+  background: rgba(17,17,16,0.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.z-logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.z-icon {
+  width: 22px; height: 22px;
+}
+
+.z-name {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.z-dot {
+  width: 4px; height: 4px;
+  background: var(--gold);
+  border-radius: 50%;
+}
+
+.topbar-tag {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ════════════════════════════════
+   HERO
+════════════════════════════════ */
+.hero {
+  min-height: 92vh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: 80px 56px 56px;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* subtle grain overlay */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+}
+
+/* big background text */
+.hero-bg-text {
+  position: absolute;
+  bottom: -60px;
+  left: -10px;
+  font-size: clamp(120px, 18vw, 220px);
+  font-weight: 800;
+  color: rgba(201,167,92,0.04);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  letter-spacing: -8px;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0;
+}
+
+.hero-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+  animation: fadeUp 0.8s ease both;
+}
+
+.hero-label-line {
+  width: 28px; height: 1px;
+  background: var(--gold);
+}
+
+.hero-label-text {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.hero-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(3.2rem, 7vw, 6.5rem);
+  font-weight: 400;
+  line-height: 1.0;
+  color: var(--white);
+  margin-bottom: 4px;
+  animation: fadeUp 0.8s 0.08s ease both;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--gold2);
+}
+
+.hero-subtitle {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 1px;
+  margin-bottom: 72px;
+  animation: fadeUp 0.8s 0.14s ease both;
+}
+
+.hero-meta-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  border: 1px solid var(--rule);
+  width: fit-content;
+  animation: fadeUp 0.8s 0.2s ease both;
+}
+
+.hero-meta-cell {
+  padding: 16px 28px;
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hero-meta-cell:last-child { border-right: none; }
+
+.hmc-label {
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.hmc-val {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--white);
+}
+
+/* ════════════════════════════════
+   KPI SECTION (paper)
+════════════════════════════════ */
+.kpi-section {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 80px 56px;
+}
+
+.section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 56px;
+}
+
+.ey-line { width: 24px; height: 1.5px; background: var(--gold); flex-shrink: 0; }
+
+.ey-text {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #888077;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--rule-lt);
+  border: 1px solid var(--rule-lt);
+}
+
+.kpi-block {
+  background: var(--paper);
+  padding: 40px 32px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  transition: background 0.2s;
+}
+
+.kpi-block:hover { background: var(--paper2); }
+
+.kpi-index {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #b8b0a4;
+  margin-bottom: 24px;
+}
+
+.kpi-num {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.kpi-num .gold { color: #9a7535; }
+
+.kpi-desc {
+  font-size: 11px;
+  font-weight: 500;
+  color: #7a7268;
+  letter-spacing: 0.5px;
+  line-height: 1.5;
+}
+
+.kpi-block::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 32px;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+
+.kpi-block:hover::after { width: 28px; }
+
+/* ════════════════════════════════
+   CAMPAIGNS SECTION
+════════════════════════════════ */
+.camps-section {
+  background: var(--bg2);
+  padding: 80px 56px;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 48px;
+  gap: 24px;
+}
+
+.section-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 400;
+  color: var(--white);
+  line-height: 1.1;
+}
+
+.section-title em { font-style: italic; color: var(--gold2); }
+
+.section-note {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 400;
+  max-width: 320px;
+  text-align: right;
+  line-height: 1.7;
+}
+
+.camps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.camp-card {
+  background: var(--bg3);
+  border: 1px solid var(--rule);
+  padding: 36px 40px;
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  transition: border-color 0.2s, background 0.2s;
+  position: relative;
+}
+
+.camp-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: transparent;
+  transition: background 0.2s;
+}
+
+.camp-card:hover {
+  border-color: rgba(201,167,92,0.25);
+  background: #222220;
+}
+
+.camp-card:hover::before {
+  background: var(--gold);
+}
+
+.camp-name-block {}
+
+.camp-num {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.camp-name {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--white);
+  line-height: 1.35;
+  margin-bottom: 12px;
+}
+
+.active-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #5dbf84;
+}
+
+.active-dot {
+  width: 5px; height: 5px;
+  background: #5dbf84;
+  border-radius: 50%;
+  animation: pulse 2.5s infinite;
+}
+
+.camp-metric {}
+
+.cm-val {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.9rem;
+  font-weight: 400;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 5px;
+}
+
+.cm-val.accent { color: var(--gold2); }
+
+.cm-label {
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cm-sub {
+  font-size: 10.5px;
+  color: rgba(201,167,92,0.6);
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+/* ════════════════════════════════
+   STRATEGY SECTION (paper)
+════════════════════════════════ */
+.strat-section {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 88px 56px;
+}
+
+.strat-section .ey-text { color: #888077; }
+
+.strat-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  margin-bottom: 64px;
+  align-items: start;
+}
+
+.strat-intro-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.strat-intro-title em { font-style: italic; color: #9a7535; }
+
+.strat-intro-body {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #6b6359;
+  font-weight: 400;
+  padding-top: 6px;
+}
+
+.strat-intro-body strong { color: var(--ink); font-weight: 600; }
+
+.strat-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  background: var(--rule-lt);
+  border: 1px solid var(--rule-lt);
+  margin-bottom: 2px;
+}
+
+.strat-card {
+  background: var(--paper);
+  padding: 40px 36px;
+  transition: background 0.2s;
+}
+
+.strat-card:hover { background: var(--paper2); }
+
+.sc-icon {
+  font-size: 20px;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.sc-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.3;
+  margin-bottom: 14px;
+}
+
+.sc-title em { font-style: italic; color: #9a7535; }
+
+.sc-body {
+  font-size: 13px;
+  line-height: 1.85;
+  color: #6b6359;
+  font-weight: 400;
+}
+
+.sc-body strong { color: var(--ink); font-weight: 600; }
+
+/* quote card — full width */
+.strat-quote-card {
+  background: var(--ink);
+  padding: 52px 56px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.sq-bar {
+  width: 2px;
+  background: var(--gold);
+  min-height: 72px;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+.sq-text {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-style: italic;
+  color: rgba(240,237,232,0.72);
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+.sq-text strong {
+  color: var(--gold2);
+  font-style: normal;
+  font-weight: 400;
+}
+
+/* ════════════════════════════════
+   FOOTER
+════════════════════════════════ */
+.footer {
+  background: var(--bg);
+  border-top: 1px solid var(--rule);
+  padding: 44px 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.footer-brand-name {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.footer-right {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: right;
+  line-height: 1.8;
+  font-weight: 400;
+}
+
+/* ════════════════════════════════
+   ANIMATIONS
+════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ════════════════════════════════
+   RESPONSIVE
+════════════════════════════════ */
+@media (max-width: 900px) {
+  .topbar, .hero, .kpi-section, .camps-section, .strat-section, .footer {
+    padding-left: 24px; padding-right: 24px;
+  }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .camp-card { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .strat-intro { grid-template-columns: 1fr; gap: 24px; }
+  .strat-cards { grid-template-columns: 1fr; }
+  .strat-quote-card { grid-template-columns: 1fr; gap: 20px; padding: 36px 28px; }
+  .hero-meta-row { flex-direction: column; width: 100%; }
+  .hero-meta-cell { border-right: none; border-bottom: 1px solid var(--rule); }
+  .section-header { flex-direction: column; align-items: flex-start; }
+  .section-note { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="z-logo">
+    <svg class="z-icon" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="11,1 21,21 1,21" fill="none" stroke="#c9a75c" stroke-width="1.1"/>
+      <polygon points="11,6 18,19 4,19" fill="#c9a75c" opacity="0.12"/>
+      <line x1="11" y1="1" x2="11" y2="21" stroke="#c9a75c" stroke-width="0.7" opacity="0.35"/>
+    </svg>
+    <span class="z-name">Zenith</span>
+    <div class="z-dot"></div>
+  </div>
+  <span class="topbar-tag">Relatório de Performance · Meta Ads</span>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">ACQUA</div>
+  <div class="hero-content">
+    <div class="hero-label">
+      <div class="hero-label-line"></div>
+      <span class="hero-label-text">Relatório semanal de campanhas</span>
+    </div>
+    <h1 class="hero-title">
+      Acqua Termale<br><em>Recanto Maestro</em>
+    </h1>
+    <p class="hero-subtitle">Termas Romanas &amp; Experiências Exclusivas</p>
+    <div class="hero-meta-row">
+      <div class="hero-meta-cell">
+        <span class="hmc-label">Período</span>
+        <span class="hmc-val">22 – 28 Mar 2026</span>
+      </div>
+      <div class="hero-meta-cell">
+        <span class="hmc-label">Plataforma</span>
+        <span class="hmc-val">Meta Ads</span>
+      </div>
+      <div class="hero-meta-cell">
+        <span class="hmc-label">Campanhas</span>
+        <span class="hmc-val">3 ativas</span>
+      </div>
+      <div class="hero-meta-cell">
+        <span class="hmc-label">Gestor</span>
+        <span class="hmc-val">Zenith Company</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KPIs (paper) -->
+<section class="kpi-section reveal">
+  <div class="section-eyebrow">
+    <div class="ey-line"></div>
+    <span class="ey-text">Visão Geral da Semana</span>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi-block">
+      <span class="kpi-index">01</span>
+      <div class="kpi-num"><span class="gold">R$</span> 174<span style="font-size:60%;color:#9a7535">,14</span></div>
+      <div class="kpi-desc">Investimento total<br>no período</div>
+    </div>
+    <div class="kpi-block">
+      <span class="kpi-index">02</span>
+      <div class="kpi-num">56.498</div>
+      <div class="kpi-desc">Impressões totais<br>geradas</div>
+    </div>
+    <div class="kpi-block">
+      <span class="kpi-index">03</span>
+      <div class="kpi-num">18.144</div>
+      <div class="kpi-desc">Pessoas únicas<br>alcançadas</div>
+    </div>
+    <div class="kpi-block">
+      <span class="kpi-index">04</span>
+      <div class="kpi-num">11.600</div>
+      <div class="kpi-desc">Resultados totais<br>obtidos</div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPAIGNS (dark) -->
+<section class="camps-section reveal">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow" style="margin-bottom:14px">
+        <div class="ey-line"></div>
+        <span class="ey-text" style="color:var(--muted)">Campanhas Ativas</span>
+      </div>
+      <h2 class="section-title">Detalhamento<br><em>por campanha</em></h2>
+    </div>
+    <p class="section-note">Todas as campanhas seguem ativas e dentro do planejamento estratégico definido para o período.</p>
+  </div>
+
+  <div class="camps-list">
+
+    <!-- Campanha 1 -->
+    <div class="camp-card">
+      <div class="camp-name-block">
+        <div class="camp-num">Campanha 01</div>
+        <div class="camp-name">ZNT · Conversão<br>de Audiência</div>
+        <div class="active-badge"><div class="active-dot"></div> Ativa</div>
+      </div>
+      <div class="camp-metric">
+        <div class="cm-val accent">144</div>
+        <div class="cm-label">Resultados</div>
+        <div class="cm-sub">Visitas ao perfil</div>
+      </div>
+      <div class="camp-metric">
+        <div class="cm-val accent">R$ 0,42</div>
+        <div class="cm-label">Custo / resultado</div>
+      </div>
+      <div class="camp-metric">
+        <div class="cm-val">10.454</div>
+        <div class="cm-label">Impressões</div>
+        <div class="cm-sub">Alcance: 4.882</div>
+      </div>
+    </div>
+
+    <!-- Campanha 2 -->
+    <div class="camp-card">
+      <div class="camp-name-block">
+        <div class="camp-num">Campanha 02</div>
+        <div class="camp-name">ZENITH · Campanha<br>de Frequência</div>
+        <div class="active-badge"><div class="active-dot"></div> Ativa</div>
+      </div>
+      <div class="camp-metric">
+        <div class="cm-val accent">11.359</div>
+        <div class="cm-label">Resultados</div>
+        <div class="cm-sub">Alcance único</div>
+      </div>
+      <div class="camp-metric">
+        <div class="cm-val">R$ 7,11</div>
+        <div class="cm-label">Custo / resultado</div>
+      </div>
+      <div class="camp-metric">
+        <div class="cm-val">41.494</div>
+        <div class="cm-label">Impressões</div>
+        <div class="cm-sub">Alcance: 11.359</div>
+      </div>
+    </div>
+
+    <!-- Campanha 3 -->
+    <div class="camp-card">
+      <div class="camp-name-block">
+        <div class="camp-num">Campanha 03</div>
+        <div class="camp-name">ZENITH · Conversão<br>de Audiência 1-1-1</div>
+        <div class="active-badge"><div class="active-dot"></div> Ativa</div>
+      </div>
+      <div class="camp-metric">
+        <div class="cm-val accent">97</div>
+        <div class="cm-label">Resultados</div>
+        <div class="cm-sub">Visitas ao perfil</div>
+      </div>
+      <div class="camp-metric">
+        <div class="cm-val accent">R$ 0,34</div>
+        <div class="cm-label">Custo / resultado</div>
+      </div>
+      <div class="camp-metric">
+        <div class="cm-val">4.550</div>
+        <div class="cm-label">Impressões</div>
+        <div class="cm-sub">Alcance: 1.903</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- STRATEGY (paper) -->
+<section class="strat-section reveal">
+  <div class="section-eyebrow">
+    <div class="ey-line"></div>
+    <span class="ey-text">Análise Estratégica</span>
+  </div>
+
+  <div class="strat-intro">
+    <h2 class="strat-intro-title">Por que apostamos em<br><em>Frequência &amp; Alcance</em></h2>
+    <p class="strat-intro-body">
+      O modelo de comunicação do Acqua Termale exige uma abordagem diferente da maioria dos negócios locais. <strong>O produto é de experiência presencial</strong> — o cliente precisa estar fisicamente no Recanto Maestro para consumir. Isso muda tudo na estratégia de mídia.
+    </p>
+  </div>
+
+  <div class="strat-cards">
+    <div class="strat-card">
+      <span class="sc-icon">🏛️</span>
+      <div class="sc-title">Um produto para quem<br><em>está no lugar certo</em></div>
+      <p class="sc-body">
+        As Termas Romanas são exclusivas a quem visita o complexo. O público-alvo não é a cidade inteira — é <strong>quem já está no Recanto Maestro ou planeja ir</strong>. Comunicar de forma consistente para esse recorte é o que garante conversão no momento da visita.
+      </p>
+    </div>
+    <div class="strat-card">
+      <span class="sc-icon">🔁</span>
+      <div class="sc-title">Frequência como<br><em>gatilho de decisão</em></div>
+      <p class="sc-body">
+        Para produtos de lazer e experiência, uma única exposição raramente converte. <strong>Ver o anúncio 3 ou 4 vezes antes de chegar à portaria das termas</strong> faz o trabalho de convencimento silencioso — quando o visitante chega, a decisão já está quase tomada.
+      </p>
+    </div>
+    <div class="strat-card">
+      <span class="sc-icon">📍</span>
+      <div class="sc-title">Alcance qualificado<br><em>dentro do nicho</em></div>
+      <p class="sc-body">
+        Alcançar <strong>18.144 pessoas únicas</strong> dentro de um segmento tão específico é resultado de segmentação precisa. Cada impacto é um potencial visitante que carrega a memória da marca para uma próxima visita — ou para indicar a conhecidos.
+      </p>
+    </div>
+    <div class="strat-card">
+      <span class="sc-icon">💎</span>
+      <div class="sc-title">Exclusividade que<br><em>precisa ser vista</em></div>
+      <p class="sc-body">
+        O produto é premium — mas exclusividade invisível não converte. <strong>Posicionar as termas como diferencial inegociável do complexo</strong> exige presença constante na mente do visitante. É exatamente o que a campanha de frequência entrega.
+      </p>
+    </div>
+  </div>
+
+  <div class="strat-quote-card">
+    <div class="sq-bar"></div>
+    <p class="sq-text">
+      A campanha de frequência impactou <strong>11.359 pessoas únicas</strong> com mais de <strong>41 mil impressões</strong> — uma média superior a 3 exposições por pessoa. Esse nível de frequência é exatamente o necessário para um produto de experiência de alto valor: ele planta a decisão antes mesmo do visitante chegar à portaria das termas.
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-brand">
+    <svg width="18" height="18" viewBox="0 0 22 22" fill="none">
+      <polygon points="11,1 21,21 1,21" fill="none" stroke="#c9a75c" stroke-width="1.1"/>
+      <polygon points="11,6 18,19 4,19" fill="#c9a75c" opacity="0.15"/>
+    </svg>
+    <span class="footer-brand-name">Zenith Company</span>
+  </div>
+  <div class="footer-right">
+    Relatório referente a 22–28 mar 2026<br>
+    Gerado exclusivamente para Acqua Termale Recanto Maestro
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.06 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
